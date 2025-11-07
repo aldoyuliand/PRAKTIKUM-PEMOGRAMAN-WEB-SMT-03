@@ -1,0 +1,107 @@
+/* Memberikan gaya pada container utama */
+div {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  padding: 20px;
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+/* Label styling */
+label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+/* Input styling */
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+/* Button styling */
+button {
+  background-color: #0087FF;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-right: 5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  text-align: left;
+}
+
+thead {
+  background-color: #f4f4f4;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+th {
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Styling tombol di tabel */
+td button {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.btn-danger {
+  background-color: red;
+  color: white;
+  /*padding: 10px 20px;*/
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-danger:hover {
+  background-color: darkred;
+}
+
+/* Styling untuk tombol Edit */
+.btn-edit {
+  background-color: blue;
+  color: white;
+  /*padding: 10px 20px;*/
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Hover effect untuk tombol Edit */
+.btn-edit:hover {
+  background-color: darkblue;
+}

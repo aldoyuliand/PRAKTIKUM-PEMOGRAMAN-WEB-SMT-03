@@ -1,0 +1,496 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* --- Variable Warna --- */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1d1d1f;
+    --secondary-text-color: #6e6e73;
+    --card-bg-color: #e8e8f0;
+    --accent-color: #0071e3;
+    --border-color: #d2d2d7;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --header-bg: rgba(255, 255, 255, 0.8);
+    
+    /* Warna Gradient Light Mode Custom Kamu */
+    --gradient-color-1: #f3faf0;
+    --gradient-color-2: #f0f3fa;
+    --gradient-color-3: #9ac7fe;
+}
+
+html[data-theme='dark'] {
+    --bg-color: #121212;
+    --text-color: #f5f5f7;
+    --secondary-text-color: #86868b;
+    --card-bg-color: #1e1e1e;
+    --accent-color: #2997ff;
+    --border-color: #424245;
+    --shadow-color: rgba(0, 0, 0, 0.2); 
+    --header-bg: rgba(18, 18, 18, 0.8);
+
+    /* Warna Gradient Dark Mode Custom Kamu */
+    --gradient-color-1: #201907;
+    --gradient-color-2: #171716;
+    --gradient-color-3: #ffc32d;
+}
+
+/* --- Reset & Basic Style --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(-45deg, var(--gradient-color-1), var(--gradient-color-2), var(--gradient-color-3));
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Animasi --- */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Header & Navigasi --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav {
+    display: grid; /* Menggunakan Grid, bukan Flexbox */
+    grid-template-columns: 1fr auto 1fr; /* Membuat 3 kolom: [kiri] [tengah] [kanan] */
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+.logo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+    flex-shrink: 0;
+    justify-self: start;
+}
+
+.desktop-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.desktop-nav a {
+    color: var(--secondary-text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+    color: var(--text-color);
+}
+    
+#theme-toggle {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+    justify-self: end; /* <<<---- TAMBAHKAN INI */
+}
+    
+#theme-toggle:hover {
+    transform: scale(1.05);
+}
+
+/* --- Sections --- */
+.content-section {
+    padding-top: 80px; /* Jarak dari elemen atas ke judul */
+}
+.content-section.about {
+    padding-top: 120px; /* Jarak khusus section pertama di bawah header */
+}
+.content-section .container {
+    padding-bottom: 80px; /* Jarak dari konten ke divider */
+    position: relative;
+}
+
+.content-section .container::after {
+    content: '';
+    display: block;
+    width: 100%;
+    max-width: 700px; 
+    height: 1px;
+    background-color: var(--border-color);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+main .content-section:last-of-type {
+    padding-bottom: 80px;
+}
+main .content-section:last-of-type .container {
+    padding-bottom: 0;
+}
+main .content-section:last-of-type .container::after {
+    display: none;
+}
+
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color); 
+    margin-bottom: 2.5rem; /* Jarak dari judul ke konten di bawahnya */
+    text-align: center;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--secondary-text-color);
+}
+
+.content-section.about p {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto; 
+}
+
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding-top: 80px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.hero h1 .line-break {
+    display: block;
+}
+
+.hero p {
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    margin-top: 0.5rem;
+    color: var(--secondary-text-color);
+}
+
+.scroll-down-arrow {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-down-arrow svg {
+    width: 36px;
+    height: 36px;
+}
+
+.scroll-down-arrow svg path {
+    fill: var(--secondary-text-color);
+    transition: fill 0.3s ease;
+}
+
+.scroll-down-arrow:hover svg path {
+    fill: var(--text-color);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+    40% { transform: translate(-50%, -15px); }
+    60% { transform: translate(-50%, -7px); }
+}
+
+
+/* --- Card (Experience & Milestones) --- */
+.card {
+    background-color: var(--card-bg-color);
+    padding: 20px;
+    border-radius: 18px; 
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.clickable {
+    cursor: pointer;
+}
+
+.card.clickable:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.card-front {
+    transition: transform 0.4s ease;
+}
+
+.card-back {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, opacity 0.5s ease-out, margin-top 0.5s ease-out;
+    border-top: 1px solid var(--border-color);
+    margin-top: 0;
+}
+
+.card.is-flipped .card-back {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 16px;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-bottom: 0.25rem;
+}
+
+.card p {
+    font-size: 1rem;
+    color: var(--secondary-text-color);
+    line-height: 1.5;
+}
+
+
+/* --- Skills --- */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.skills-grid span {
+    background-color: var(--card-bg-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* --- Info Block (Education) --- */
+.info-block {
+    margin-bottom: 1.5rem;
+}
+
+.info-block:last-child {
+    margin-bottom: 0;
+}
+
+.info-block h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.25rem;
+}
+
+.info-block .subheading {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--secondary-text-color);
+}
+
+.info-block .description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--secondary-text-color);
+    margin-top: 0.5rem;
+}
+
+/* --- Gallery Section --- */
+.gallery .container {
+    padding-bottom: 0; /* Menghapus padding bawah khusus untuk section gallery */
+}
+
+.scroll-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 1rem;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+.scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+.scroll-container::-webkit-scrollbar-track {
+    background: var(--card-bg-color);
+    border-radius: 4px;
+}
+
+.scroll-item {
+    flex: 0 0 80%; /* Lebar setiap item di mobile */
+    scroll-snap-align: start; /* Posisi snap akan berada di awal item */
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .scroll-item {
+        flex: 0 0 30%; /* Lebar setiap item di desktop */
+    }
+}
+
+.scroll-item:hover {
+    transform: translateY(-5px);
+}
+
+.scroll-item img {
+    width: 100%;
+    height: 350px; /* Atur tinggi gambar */
+    object-fit: cover;
+    display: block;
+}
+
+.item-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    color: #ffffff;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+    opacity: 0; /* Sembunyikan di awal */
+    transform: translateY(20px); /* Posisi awal di bawah */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.scroll-item:hover .item-overlay {
+    opacity: 1; /* Muncul saat di-hover */
+    transform: translateY(0); /* Bergerak ke posisi normal */
+}
+
+.item-overlay h3 {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin: 0 0 0.25rem 0;
+}
+
+.item-overlay p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 80px 0 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color); 
+}
+
+footer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.footer-description {
+    max-width: 450px;
+    margin: 0 auto 2rem auto;
+    font-size: 1rem;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 80px;
+}
+
+.contact-links a {
+    color: var(--accent-color); 
+    text-decoration: none;
+    font-weight: 600; 
+    transition: transform 0.2s ease;
+}
+
+.contact-links a:hover {
+    transform: scale(1.05);
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: var(--secondary-text-color);
+}
+
+/* Media Query untuk layar kecil (Mobile) */
+@media (max-width: 768px) {
+    .desktop-nav {
+        display: none;
+    }
+    nav {
+        padding: 1rem 1.5rem;
+    }
+}
